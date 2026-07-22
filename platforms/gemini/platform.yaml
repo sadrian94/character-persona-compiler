@@ -1,0 +1,4 @@
+schema_version: 1
+id: gemini
+primary_artifact: GEM_INSTRUCTIONS.md
+delivery: "Gem instructions, knowledge, and session test bundle"

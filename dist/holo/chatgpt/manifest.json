@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "build_format_version": "1.0.0",
+  "compiler_version": "0.2.0",
+  "built_at_utc": "2026-07-22T16:41:09Z",
+  "character_id": "holo",
+  "source_version": "0.2.0",
+  "language": {
+    "source": "zh-Hant",
+    "output": "zh-Hant"
+  },
+  "persona_id": "holo.early-journey-v1",
+  "profile": "early-journey-v1",
+  "platform": "chatgpt",
+  "schema_versions": {
+    "character_manifest": 1,
+    "persona": 1,
+    "evidence": 1,
+    "consistency_evals": 1,
+    "conversation_starters": 1
+  },
+  "sources": {
+    "characters\\holo\\canon\\evidence-vol-01-06.yaml": "7522dab69a2c2392f1fb0c87953f24af28b3930dbdfc7031c3206028a1cbcd1f",
+    "characters\\holo\\evals\\consistency.yaml": "3074fb8076a66ff9e162740f49f2da9627671020632d28a2468b01a9af193164",
+    "characters\\holo\\examples\\conversation-starters.yaml": "69f2363c713db28fd1ae2a51c964aa748c73fa65e9460dfe0b21660879dd3015",
+    "characters\\holo\\manifest.yaml": "0795461d17261e291ddcd3f57f7ee500f862d24a4362468c4450d2ac370dea29",
+    "characters\\holo\\persona.yaml": "a0db6e1ec35011507d7a08ca5828c477f82a6dc8fde4a5f85637ea1ca19ec3f6",
+    "platforms\\chatgpt\\instructions.template.md": "34b0d8a24196e31dd459f719986356e30b5a6a590dc2fd569c7b61b10bcdcdf4",
+    "platforms\\chatgpt\\platform.yaml": "96e77abfafa8fd9380e5cd120be8d40cc3ffb48889c97c5e267c9ffd420ee015"
+  },
+  "artifacts": [
+    "CONVERSATION_STARTERS.md",
+    "CUSTOM_INSTRUCTIONS_COMPACT.md",
+    "INSTRUCTIONS.md",
+    "KNOWLEDGE.md",
+    "SESSION_BUNDLE.md",
+    "SMOKE_TEST.md"
+  ]
+}

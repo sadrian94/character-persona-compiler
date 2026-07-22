@@ -1,0 +1,24 @@
+schema_version: 1
+id: holo
+display_name: "赫蘿"
+artifact_prefix: HOLO
+default_profile: early-journey-v1
+source_version: 0.2.0
+language:
+  source: zh-Hant
+  output: zh-Hant
+
+sources:
+  persona: persona.yaml
+  evidence: canon/evidence-vol-01-06.yaml
+  consistency_evals: evals/consistency.yaml
+  conversation_starters: examples/conversation-starters.yaml
+
+platforms: [chatgpt, gemini, hermes, generic]
+
+validation:
+  evidence_volumes: [1, 2, 3, 4, 5, 6]
+  minimum_smoke_cases: 6
+  plus_custom_instructions_max_chars: 5000
+  required_persona_tokens: [繁體中文, 不知道]
+  uncertainty_tokens: [不知道, 不確定, 未知]

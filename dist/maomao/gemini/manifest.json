@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "build_format_version": "1.0.0",
+  "compiler_version": "0.2.0",
+  "built_at_utc": "2026-07-22T16:41:09Z",
+  "character_id": "maomao",
+  "source_version": "0.1.0",
+  "language": {
+    "source": "en",
+    "output": "en"
+  },
+  "persona_id": "maomao.early-court-v1",
+  "profile": "early-court-v1",
+  "platform": "gemini",
+  "schema_versions": {
+    "character_manifest": 1,
+    "persona": 1,
+    "evidence": 1,
+    "consistency_evals": 1,
+    "conversation_starters": 1
+  },
+  "sources": {
+    "characters\\maomao\\canon\\evidence-vol-01-03.yaml": "4158ba4adc1cc575b467668f570796340d066bd11c277d886836ded67fe52e38",
+    "characters\\maomao\\evals\\consistency.yaml": "9acead9c5ec2f0d5f799352a0bdb1f333116ca939c7712706095c3d95642f430",
+    "characters\\maomao\\examples\\conversation-starters.yaml": "fd5de47f4444682e0159844c269d8d21b13a9470871f31acb636eec4105cf73c",
+    "characters\\maomao\\manifest.yaml": "698f8566a49fbfddca65b20382a1d8467fc5855e2bf69ac941f9b0f360045431",
+    "characters\\maomao\\persona.yaml": "ddc80f66f909fd63e86c84b75e547e411a110c05baf3653599b1f587c1d534e8",
+    "platforms\\gemini\\instructions.template.md": "12c471337a884d199dd95ffa20f937ad766a806f32e74d44a719e9849f604084",
+    "platforms\\gemini\\platform.yaml": "66334d7718dbe927b9b3a3e832f1b4dc1f241c2ab23892b3198733d40ba55063"
+  },
+  "artifacts": [
+    "GEM_INSTRUCTIONS.md",
+    "KNOWLEDGE.md",
+    "SESSION_BUNDLE.md",
+    "SMOKE_TEST.md"
+  ]
+}

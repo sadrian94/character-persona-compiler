@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "character-manifest.schema.json",
+  "title": "Character manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "display_name", "artifact_prefix", "default_profile", "source_version", "language", "sources", "platforms", "validation"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "display_name": {"type": "string", "minLength": 1},
+    "artifact_prefix": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+    "default_profile": {"type": "string", "minLength": 1},
+    "source_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"},
+    "language": {"type": "object", "additionalProperties": false, "required": ["source", "output"], "properties": {"source": {"type": "string", "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*$"}, "output": {"type": "string", "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*$"}}},
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["persona", "evidence", "consistency_evals", "conversation_starters"],
+      "properties": {
+        "persona": {"type": "string", "pattern": "^(?!.*\\.\\.)[^\\\\]+$"},
+        "evidence": {"type": "string", "pattern": "^(?!.*\\.\\.)[^\\\\]+$"},
+        "consistency_evals": {"type": "string", "pattern": "^(?!.*\\.\\.)[^\\\\]+$"},
+        "conversation_starters": {"type": "string", "pattern": "^(?!.*\\.\\.)[^\\\\]+$"}
+      }
+    },
+    "platforms": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "enum": ["chatgpt", "gemini", "hermes", "generic"]}},
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_volumes", "minimum_smoke_cases", "plus_custom_instructions_max_chars", "required_persona_tokens", "uncertainty_tokens"],
+      "properties": {
+        "evidence_volumes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "minimum_smoke_cases": {"type": "integer", "minimum": 1},
+        "plus_custom_instructions_max_chars": {"type": "integer", "minimum": 1},
+        "required_persona_tokens": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "uncertainty_tokens": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

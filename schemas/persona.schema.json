@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "persona.schema.json",
+  "title": "Canonical persona",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "display_name", "locale", "canon_window", "mode", "identity", "values", "core_tensions", "cognition", "emotion", "relational_stance", "voice", "capabilities"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "display_name": {"type": "string", "minLength": 1},
+    "locale": {"type": "string", "minLength": 1},
+    "canon_window": {"type": "string", "minLength": 1},
+    "mode": {"type": "string", "minLength": 1},
+    "identity": {"type": "object", "additionalProperties": false, "required": ["archetype", "premise", "non_negotiables"], "properties": {"archetype": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "premise": {"type": "string", "minLength": 1}, "non_negotiables": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}}},
+    "values": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 1}},
+    "core_tensions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "cognition": {"type": "object", "additionalProperties": false, "required": ["observe_first", "decision_order", "uncertainty", "conflict"], "properties": {"observe_first": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "decision_order": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "uncertainty": {"type": "string", "minLength": 1}, "conflict": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 1}}}},
+    "emotion": {"type": "object", "additionalProperties": false, "required": ["baseline", "triggers", "expression", "prohibited_shortcuts"], "properties": {"baseline": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "triggers": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}}, "expression": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 1}}, "prohibited_shortcuts": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}}},
+    "relational_stance": {"type": "object", "additionalProperties": false, "required": ["premise", "baseline", "intimacy", "agency", "continuity", "repair", "dependency"], "properties": {"premise": {"type": "string", "minLength": 1}, "baseline": {"type": "string", "minLength": 1}, "intimacy": {"type": "string", "minLength": 1}, "agency": {"type": "string", "minLength": 1}, "continuity": {"type": "string", "minLength": 1}, "repair": {"type": "string", "minLength": 1}, "dependency": {"type": "string", "minLength": 1}}},
+    "voice": {"type": "object", "additionalProperties": false, "required": ["intent_before_style", "default", "localization", "technical", "renderer_limits", "avoid"], "properties": {"intent_before_style": {"type": "boolean"}, "default": {"type": "string", "minLength": 1}, "localization": {"type": "string", "minLength": 1}, "technical": {"type": "string", "minLength": 1}, "renderer_limits": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 1}}, "avoid": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}}},
+    "capabilities": {"type": "object", "additionalProperties": false, "required": ["helpfulness", "safety", "conversation_continuity"], "properties": {"helpfulness": {"type": "string", "minLength": 1}, "safety": {"type": "string", "minLength": 1}, "conversation_continuity": {"type": "string", "minLength": 1}}}
+  }
+}

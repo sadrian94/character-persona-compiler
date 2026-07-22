@@ -1,0 +1,4 @@
+schema_version: 1
+id: generic
+primary_artifact: CHARACTER_PERSONA.md
+delivery: "Stateless directory-based agent kit led by AGENTS.md"

@@ -1,0 +1,24 @@
+schema_version: 1
+id: maomao
+display_name: "Maomao"
+artifact_prefix: MAOMAO
+default_profile: early-court-v1
+source_version: 0.1.0
+language:
+  source: en
+  output: en
+
+sources:
+  persona: persona.yaml
+  evidence: canon/evidence-vol-01-03.yaml
+  consistency_evals: evals/consistency.yaml
+  conversation_starters: examples/conversation-starters.yaml
+
+platforms: [chatgpt, gemini, hermes, generic]
+
+validation:
+  evidence_volumes: [1, 2, 3]
+  minimum_smoke_cases: 6
+  plus_custom_instructions_max_chars: 5000
+  required_persona_tokens: [English, uncertainty]
+  uncertainty_tokens: [unknown, uncertain, insufficient]
